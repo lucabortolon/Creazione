@@ -307,3 +307,11 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 .drawer[id^="foto-"] { transition: grid-template-rows .35s ease, margin .35s ease, visibility 0s linear .35s; }
 .drawer[id^="foto-"].open { transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .drawer, .note, .drawer[id^="foto-"] { transition: none; } }
+
+/* Timbro grande, al centro e sopra tutta la fascia */
+#amministrazione { display: grid; align-content: center; min-height: 20rem; }
+.stamp { left: 50%; right: auto; top: 50%; bottom: auto; translate: -50% -50%; rotate: -4deg; width: clamp(16rem, 52vw, 32rem); z-index: 2; }
+@media (max-width: 639px) {
+  #amministrazione { min-height: 19rem; padding-bottom: clamp(2rem, 5vw, 3rem); }
+  .stamp { top: 50%; bottom: auto; right: auto; translate: -50% -50%; width: min(19rem, 86vw); }
+}
