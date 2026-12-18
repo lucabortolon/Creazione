@@ -224,22 +224,3 @@ document.querySelectorAll('[aria-controls]').forEach((btn) => {
     });
   });
 });
-
-/* ---------- prove del timbro: quattro livelli di trasparenza (selettore provvisorio) ---------- */
-const STAMPS = [['Pieno', 1], ['90%', 0.9], ['75%', 0.75], ['60%', 0.6]];
-const stampEl = document.getElementById('stamp');
-const vsel = document.querySelector('.vsel');
-if (stampEl && vsel) {
-  const setStamp = (k) => {
-    stampEl.style.opacity = String(STAMPS[k][1]);
-    vsel.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
-  };
-  STAMPS.forEach(([label], k) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = (k + 1) + ' ' + label;
-    b.addEventListener('click', () => setStamp(k));
-    vsel.append(b);
-  });
-  setStamp(0);
-}

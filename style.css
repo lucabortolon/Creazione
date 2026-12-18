@@ -283,23 +283,14 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
   .thumbs[data-n="5"] .thumb, .thumbs[data-n="15"] .thumb { flex-basis: calc((100% - 1.6rem) / 5); width: calc((100% - 1.6rem) / 5); }
 }
 
-/* ===== Amministrazione condominiale: in lavorazione, con timbro e tendine bloccate ===== */
-.stamp { position: absolute; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; width: clamp(11rem, 32vw, 21rem); height: auto; translate: 0 -50%; rotate: -4deg; pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 1; }
+/* ===== Amministrazione condominiale: in arrivo, con timbro e tendine bloccate ===== */
+#amministrazione { display: grid; align-content: center; }
+.stamp { position: absolute; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; translate: 0 -50%; rotate: -4deg; width: clamp(12rem, 36vw, 22rem); height: auto; opacity: .85; pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 2; }
 .band-red button:disabled { cursor: default; }
 .band-red .notch:disabled .v { opacity: .45; }
 .band-red .svc:disabled { opacity: .85; }
 .band-red .svc:disabled::after { opacity: .45; }
-@media (max-width: 639px) {
-  .stamp { top: auto; bottom: 1rem; right: .75rem; translate: 0; width: 11.5rem; }
-  #amministrazione { padding-bottom: 5.5rem; }
-}
-
-/* Il timbro sta sotto la parola piu' lunga del titolo, a destra */
-.stamp { top: 66%; width: clamp(10rem, 22vw, 16rem); }
-@media (max-width: 639px) {
-  .stamp { top: auto; width: 11.5rem; }
-  #amministrazione { padding-bottom: 8.75rem; }
-}
+@media (max-width: 639px) { .stamp { right: .75rem; width: min(13.5rem, 60vw); } }
 
 /* Tendine chiuse: niente focus da tastiera e niente lettura da screen reader sui contenuti nascosti */
 .drawer, .note { visibility: hidden; transition: grid-template-rows .35s ease, visibility 0s linear .35s; }
@@ -307,29 +298,3 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 .drawer[id^="foto-"] { transition: grid-template-rows .35s ease, margin .35s ease, visibility 0s linear .35s; }
 .drawer[id^="foto-"].open { transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .drawer, .note, .drawer[id^="foto-"] { transition: none; } }
-
-/* Timbro grande, al centro e sopra tutta la fascia */
-#amministrazione { display: grid; align-content: center; min-height: 20rem; }
-.stamp { left: 50%; right: auto; top: 50%; bottom: auto; translate: -50% -50%; rotate: -4deg; width: clamp(16rem, 52vw, 32rem); z-index: 2; }
-@media (max-width: 639px) {
-  #amministrazione { min-height: 19rem; padding-bottom: clamp(2rem, 5vw, 3rem); }
-  .stamp { top: 50%; bottom: auto; right: auto; translate: -50% -50%; width: min(19rem, 86vw); }
-}
-
-/* ===== Prove timbro ===== */
-.vsel { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: .3rem; padding: .3rem .4rem; background: rgba(20,20,20,.92); color: #fff; font-size: .75rem; border-radius: 999px; max-width: calc(100vw - 16px); overflow-x: auto; }
-.vsel span { padding: 0 .4rem; color: #b9b9b5; white-space: nowrap; }
-.vsel button { all: unset; box-sizing: border-box; cursor: pointer; padding: .35rem .7rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
-.vsel button[aria-pressed="true"] { background: var(--red); }
-.vsel button:focus-visible { outline: 2px solid #fff; }
-@media (max-width: 639px) { .vsel { font-size: .6875rem; gap: .15rem; padding: .25rem; } .vsel span { display: none; } .vsel button { padding: .35rem .5rem; } }
-
-/* Timbro a destra e piu' piccolo */
-#amministrazione { min-height: 0; }
-.stamp { left: auto; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; bottom: auto; translate: 0 -50%; rotate: -4deg; width: clamp(12rem, 36vw, 22rem); }
-@media (max-width: 639px) {
-  #amministrazione { min-height: 0; padding-bottom: clamp(2rem, 5vw, 3rem); }
-  .stamp { left: auto; right: .75rem; top: 50%; bottom: auto; translate: 0 -50%; width: min(13.5rem, 60vw); }
-}
-
-@media (max-width: 639px) { .vsel button { padding: .35rem .4rem; } }
