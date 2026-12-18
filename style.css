@@ -284,7 +284,7 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 }
 
 /* ===== Amministrazione condominiale: in arrivo, con timbro e tendine bloccate ===== */
-#amministrazione { display: grid; align-content: center; }
+#amministrazione { display: flex; flex-direction: column; }
 .stamp { position: absolute; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; translate: 0 -50%; rotate: -4deg; width: clamp(12rem, 36vw, 22rem); height: auto; opacity: .85; pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 2; }
 .band-red button:disabled { cursor: default; }
 .band-red .notch:disabled .v { opacity: .45; }
@@ -298,3 +298,12 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 .drawer[id^="foto-"] { transition: grid-template-rows .35s ease, margin .35s ease, visibility 0s linear .35s; }
 .drawer[id^="foto-"].open { transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .drawer, .note, .drawer[id^="foto-"] { transition: none; } }
+
+/* ===== Tendine delle foto a tutta larghezza (come la riga rossa) e sezioni in colonna ===== */
+.block { display: flex; flex-direction: column; }
+.stage .ph { aspect-ratio: 16 / 9; }
+@media (min-width: 640px) { .thumbs[data-n="10"] { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .stage .ph { aspect-ratio: 4 / 3; }
+  .rule { order: -2; }
+}

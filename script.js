@@ -213,14 +213,43 @@ function buildGallery(box) {
 document.querySelectorAll('.photos').forEach(buildGallery);
 
 // Tendine: titoli, tacche a V e voci con descrizione aprono lo stesso pannello (stato condiviso).
-document.querySelectorAll('[aria-controls]').forEach((btn) => {
-  const panel = document.getElementById(btn.getAttribute('aria-controls'));
+// Gruppi: le tendine grandi delle foto si chiudono tra loro; le voci di ogni sezione (Studio tecnico, Impresa)
+// si chiudono tra loro. I due gruppi non si influenzano.
+const groupOf = (btn) => {
+  const id = btn.getAttribute('aria-controls');
+  if (id.startsWith('foto-')) return 'foto';
+  const sec = btn.closest('section');
+  return sec ? sec.id + '-voci' : null;
+};
+const controllersOf = (id) => document.querySelectorAll('[aria-controls="' + id + '"]');
+const setOpen = (id, open) => {
+  const panel = document.getElementById(id);
   if (!panel) return;
+  panel.classList.toggle('open', open);
+  controllersOf(id).forEach((b) => b.setAttribute('aria-expanded', String(open)));
+};
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+document.querySelectorAll('[aria-controls]').forEach((btn) => {
+  const id = btn.getAttribute('aria-controls');
+  if (!document.getElementById(id)) return;
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') === 'true';
-    panel.classList.toggle('open', !open);
-    document.querySelectorAll('[aria-controls="' + panel.id + '"]').forEach((b) => {
-      b.setAttribute('aria-expanded', String(!open));
+    if (open) { setOpen(id, false); return; }
+    const group = groupOf(btn);
+    let closedOther = false;
+    document.querySelectorAll('[aria-controls]').forEach((o) => {
+      const oid = o.getAttribute('aria-controls');
+      if (oid !== id && groupOf(o) === group && o.getAttribute('aria-expanded') === 'true') { setOpen(oid, false); closedOther = true; }
     });
+    setOpen(id, true);
+    // Se una tendina sopra si e' chiusa, la pagina si e' spostata: riporta in vista la sezione aperta.
+    if (closedOther && group === 'foto') {
+      const sec = btn.closest('section');
+      setTimeout(() => {
+        const r = sec.getBoundingClientRect();
+        if (r.top < 0 || r.top > innerHeight * 0.5) sec.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' });
+      }, 400);
+    }
   });
 });
