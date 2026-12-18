@@ -282,3 +282,28 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 @media (max-width: 639px) {
   .thumbs[data-n="5"] .thumb, .thumbs[data-n="15"] .thumb { flex-basis: calc((100% - 1.6rem) / 5); width: calc((100% - 1.6rem) / 5); }
 }
+
+/* ===== Amministrazione condominiale: in lavorazione, con timbro e tendine bloccate ===== */
+.stamp { position: absolute; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; width: clamp(11rem, 32vw, 21rem); height: auto; translate: 0 -50%; rotate: -4deg; pointer-events: none; user-select: none; -webkit-user-drag: none; z-index: 1; }
+.band-red button:disabled { cursor: default; }
+.band-red .notch:disabled .v { opacity: .45; }
+.band-red .svc:disabled { opacity: .85; }
+.band-red .svc:disabled::after { opacity: .45; }
+@media (max-width: 639px) {
+  .stamp { top: auto; bottom: 1rem; right: .75rem; translate: 0; width: 11.5rem; }
+  #amministrazione { padding-bottom: 5.5rem; }
+}
+
+/* Il timbro sta sotto la parola piu' lunga del titolo, a destra */
+.stamp { top: 66%; width: clamp(10rem, 22vw, 16rem); }
+@media (max-width: 639px) {
+  .stamp { top: auto; width: 11.5rem; }
+  #amministrazione { padding-bottom: 8.75rem; }
+}
+
+/* Tendine chiuse: niente focus da tastiera e niente lettura da screen reader sui contenuti nascosti */
+.drawer, .note { visibility: hidden; transition: grid-template-rows .35s ease, visibility 0s linear .35s; }
+.drawer.open, .note.open { visibility: visible; transition-delay: 0s; }
+.drawer[id^="foto-"] { transition: grid-template-rows .35s ease, margin .35s ease, visibility 0s linear .35s; }
+.drawer[id^="foto-"].open { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .drawer, .note, .drawer[id^="foto-"] { transition: none; } }
