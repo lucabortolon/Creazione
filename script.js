@@ -1,28 +1,72 @@
-// Tendine: titoli (10 foto) e voci con asterisco (breve descrizione).
-// Per usare foto vere: metti i file in /foto e compila PHOTOS qui sotto, ad esempio
-// PHOTOS['Identità'] = ['foto/identita-1.jpg', ...] (fino a 10 per sezione).
+// Foto: una foto grande con le frecce ai lati e sotto le dieci miniature.
+//
+// Per usare foto vere: metti i file nella cartella /foto e compila PHOTOS qui sotto,
+// una lista per ogni sezione, fino a 10 file. Esempio:
+//   PHOTOS['Identità'] = ['foto/identita-1.jpg', 'foto/identita-2.jpg'];
+// Le foto mancanti restano come riquadri vuoti numerati.
 const PHOTOS = {};
+const COUNT = 10;
 
-document.querySelectorAll('.photos').forEach((box) => {
+function photoNode(name, files, i, tag) {
+  const el = document.createElement(tag);
+  if (tag === 'button') el.type = 'button';
+  el.className = 'ph';
+  if (files[i]) {
+    const img = document.createElement('img');
+    img.src = files[i];
+    img.alt = name + ', foto ' + (i + 1);
+    img.loading = 'lazy';
+    el.append(img);
+  } else {
+    el.textContent = 'Foto ' + (i + 1);
+  }
+  return el;
+}
+
+function buildGallery(box) {
   const name = box.dataset.prefix;
   const files = PHOTOS[name] || [];
-  for (let i = 0; i < 10; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'ph';
-    if (files[i]) {
-      const img = document.createElement('img');
-      img.src = files[i];
-      img.alt = name + ', foto ' + (i + 1);
-      img.loading = 'lazy';
-      cell.append(img);
-    } else {
-      cell.textContent = 'Foto ' + (i + 1);
-    }
-    box.append(cell);
-  }
-});
+  let cur = 0;
 
-// Titoli, tacche a V e voci con asterisco aprono lo stesso pannello: stato condiviso.
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  const thumbs = document.createElement('div');
+  thumbs.className = 'thumbs';
+
+  const show = (i) => {
+    cur = (i + COUNT) % COUNT;
+    stage.replaceChildren(photoNode(name, files, cur, 'div'));
+    [['Foto precedente', -1, '‹', 'prev'], ['Foto successiva', 1, '›', 'next']].forEach(([label, d, ch, cls]) => {
+      const n = document.createElement('button');
+      n.type = 'button';
+      n.className = 'car-btn stage-btn ' + cls;
+      n.setAttribute('aria-label', label);
+      n.textContent = ch;
+      n.addEventListener('click', () => show(cur + d));
+      stage.append(n);
+    });
+    thumbs.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', String(k === cur)));
+  };
+
+  for (let i = 0; i < COUNT; i++) {
+    const t = photoNode(name, files, i, 'button');
+    t.classList.add('thumb');
+    t.setAttribute('aria-label', name + ': mostra la foto ' + (i + 1));
+    if (files[i]) {
+      t.replaceChildren(Object.assign(document.createElement('img'), { src: files[i], alt: '' }));
+    } else {
+      t.textContent = String(i + 1);
+    }
+    t.addEventListener('click', () => show(i));
+    thumbs.append(t);
+  }
+
+  box.replaceChildren(stage, thumbs);
+  show(0);
+}
+document.querySelectorAll('.photos').forEach(buildGallery);
+
+// Tendine: titoli, tacche a V e voci con descrizione aprono lo stesso pannello (stato condiviso).
 document.querySelectorAll('[aria-controls]').forEach((btn) => {
   const panel = document.getElementById(btn.getAttribute('aria-controls'));
   if (!panel) return;
