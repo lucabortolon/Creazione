@@ -273,3 +273,12 @@ h2 { line-height: 1; }
 
 /* Con testo molto ingrandito le parole lunghe vanno a capo invece di uscire dallo schermo */
 h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
+
+/* Miniature di Identità (5) e Impresa (15): centrate, anche l'ultima riga incompleta */
+.thumbs[data-n="5"], .thumbs[data-n="15"] { display: flex; flex-wrap: wrap; justify-content: center; }
+.thumbs[data-n="5"] .thumb, .thumbs[data-n="15"] .thumb { flex: 0 0 5rem; width: 5rem; }
+.thumbs[data-n="15"] { max-width: 42.8rem; margin-inline: auto; }
+@media (min-width: 640px) { .thumbs[data-n="15"] .thumb { flex: 0 0 calc((100% - 2.8rem) / 8); width: calc((100% - 2.8rem) / 8); } }
+@media (max-width: 639px) {
+  .thumbs[data-n="5"] .thumb, .thumbs[data-n="15"] .thumb { flex-basis: calc((100% - 1.6rem) / 5); width: calc((100% - 1.6rem) / 5); }
+}
