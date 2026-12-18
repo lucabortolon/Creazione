@@ -238,3 +238,11 @@ img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag
 }
 
 @media (max-width: 639px) { .hero h1 { font-size: min(3.25rem, 13.4vw); } }
+
+/* Quadratino Maps nella barra in basso (solo telefono) */
+.foot-map { display: none; }
+@media (max-width: 639px) {
+  .foot-map { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: #fff; border: 1.5px solid rgba(255,255,255,.55); text-decoration: none; }
+  .foot-map svg { width: 1.35rem; height: 1.35rem; }
+  .foot-map:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+}
