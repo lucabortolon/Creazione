@@ -2,11 +2,13 @@
 // Cliccando la foto grande si apre l'ingrandimento, con zoom.
 //
 // Per usare foto vere: metti i file nella cartella /foto e compila PHOTOS qui sotto,
-// una lista per ogni sezione, fino a 10 file. Esempio:
+// una lista per ogni sezione (5 per Identità, 10 per Studio tecnico, 15 per Impresa, 10 per Amministrazione). Esempio:
 //   PHOTOS['Identità'] = ['foto/identita-1.jpg', 'foto/identita-2.jpg'];
 // Le foto mancanti restano come riquadri vuoti numerati.
 const PHOTOS = {};
-const COUNT = 10;
+// Quante foto per ogni sezione (le altre hanno 10)
+const COUNTS = { 'Identità': 5, 'Studio tecnico': 10, 'Impresa di costruzione': 15 };
+const countOf = (name) => COUNTS[name] || 10;
 
 function photoNode(name, files, i, tag) {
   const el = document.createElement(tag);
@@ -31,7 +33,7 @@ const holder = lb.querySelector('.lb-holder');
 const Z = { scale: 1, tx: 0, ty: 0 };
 const ZMIN = 1;
 const ZMAX = 5;
-const lbState = { name: '', files: [], i: 0 };
+const lbState = { name: '', files: [], i: 0, n: 10 };
 
 function clampPan() {
   const el = holder.firstElementChild;
@@ -81,17 +83,17 @@ function lbRender() {
   }
   node.className = 'lb-photo';
   holder.replaceChildren(node);
-  lb.querySelector('.lb-count').textContent = lbState.name + ', foto ' + (lbState.i + 1) + ' di ' + COUNT;
+  lb.querySelector('.lb-count').textContent = lbState.name + ', foto ' + (lbState.i + 1) + ' di ' + lbState.n;
   zoomReset();
 }
 function lbOpen(name, files, i) {
   if (!lb.showModal) return;
-  Object.assign(lbState, { name, files, i });
+  Object.assign(lbState, { name, files, i, n: countOf(name) });
   lbRender();
   lb.showModal();
   applyZoom();
 }
-function lbStep(d) { lbState.i = (lbState.i + d + COUNT) % COUNT; lbRender(); }
+function lbStep(d) { lbState.i = (lbState.i + d + lbState.n) % lbState.n; lbRender(); }
 
 lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
 lb.querySelector('.lb-prev').addEventListener('click', () => lbStep(-1));
@@ -163,15 +165,18 @@ view.addEventListener('pointercancel', endPointer);
 function buildGallery(box) {
   const name = box.dataset.prefix;
   const files = PHOTOS[name] || [];
+  const n = countOf(name);
   let cur = 0;
 
   const stage = document.createElement('div');
   stage.className = 'stage';
   const thumbs = document.createElement('div');
   thumbs.className = 'thumbs';
+  thumbs.dataset.n = String(n);
+  thumbs.style.setProperty('--n', n);
 
   const show = (i) => {
-    cur = (i + COUNT) % COUNT;
+    cur = (i + n) % n;
     const big = photoNode(name, files, cur, 'button');
     big.classList.add('big');
     big.setAttribute('aria-label', name + ': ingrandisci la foto ' + (cur + 1));
@@ -189,7 +194,7 @@ function buildGallery(box) {
     thumbs.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', String(k === cur)));
   };
 
-  for (let i = 0; i < COUNT; i++) {
+  for (let i = 0; i < n; i++) {
     const t = photoNode(name, files, i, 'button');
     t.classList.add('thumb');
     t.setAttribute('aria-label', name + ': mostra la foto ' + (i + 1));
