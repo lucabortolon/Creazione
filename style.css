@@ -27,7 +27,7 @@ h1, h2 { margin: 0; font-weight: 900; line-height: .92; letter-spacing: -.055em;
 .kicker { margin: 0 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--grey); }
 h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
 .lead { max-width: 30rem; margin: 1.5rem 0 0; font-weight: 600; font-size: 1.0625rem; }
-.mark { width: clamp(5.5rem, 18vw, 12rem); aspect-ratio: 6/5; color: var(--grey); fill: currentColor; }
+.mark { width: clamp(5.5rem, 18vw, 12rem); height: auto; display: block; }
 
 /* Riga rossa con tacca a V */
 .rule { position: relative; height: 3px; width: min(100% - 2*var(--gap), 62rem); margin: 0 auto; background: var(--red); }
