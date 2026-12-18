@@ -42,7 +42,6 @@ h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
 
 /* Titolo che apre la tendina */
 .drawer-btn { all: unset; box-sizing: border-box; cursor: pointer; text-transform: inherit; }
-.drawer-btn:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .drawer-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap); }
 .label { margin: 0 0 .6rem !important; font-size: .875rem; color: var(--mute); font-weight: 600; }
@@ -85,7 +84,6 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
 .foot-social { display: flex; gap: .25rem; }
 .foot-social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: #fff; text-decoration: none; transition: color .2s ease; }
 .foot-social svg { width: 1.25rem; height: 1.25rem; }
-.foot-social a:hover { color: var(--red); }
 .foot-social a:focus-visible { outline-color: #fff; }
 
 @media (max-width: 720px) {
@@ -122,10 +120,8 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
 .notch .v { width: 38px; height: 17px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .25s ease; }
 .notch[aria-expanded="true"] .v { transform: rotate(180deg); }
 .notch:focus-visible { outline: 3px solid var(--red); outline-offset: -2px; }
-.notch:hover .v { background: var(--ink); }
 .band-red .notch { padding-top: 0; }
 .band-red .notch .v { background: var(--paper); }
-.band-red .notch:hover .v { background: #fff; }
 .band-red .notch:focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .notch .v { transition: none; } }
 #identita .rule { margin-top: 1.1rem; }
@@ -135,10 +131,18 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
 .tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .tile { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .7rem 1.2rem .7rem 1rem; border: 1.5px solid rgba(255,255,255,.55); color: #fff; font-weight: 800; letter-spacing: -.02em; text-decoration: none; transition: background-color .2s ease, border-color .2s ease; }
 .tile svg { width: 1.7rem; height: 1.7rem; flex: none; }
-.tile:hover { background: var(--red); border-color: var(--red); }
 .band-black :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tile, .foot-social a { transition: none; } }
 
 .addr { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.addr:hover { text-decoration-thickness: 2px; }
 .foot a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+/* Effetti al passaggio del mouse solo dove esiste un mouse (sul telefono restano 'appiccicati') */
+@media (hover: hover) {
+  .drawer-btn:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: .06em; text-underline-offset: .12em; }
+  .notch:hover .v { background: var(--ink); }
+  .band-red .notch:hover .v { background: #fff; }
+  .tile:hover { background: var(--red); border-color: var(--red); }
+  .foot-social a:hover { color: var(--red); }
+  .addr:hover { text-decoration-thickness: 2px; }
+}
