@@ -317,10 +317,17 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 }
 
 /* ===== Prove timbro ===== */
-.stamp.faded { opacity: .75; }
 .vsel { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: .3rem; padding: .3rem .4rem; background: rgba(20,20,20,.92); color: #fff; font-size: .75rem; border-radius: 999px; max-width: calc(100vw - 16px); overflow-x: auto; }
 .vsel span { padding: 0 .4rem; color: #b9b9b5; white-space: nowrap; }
 .vsel button { all: unset; box-sizing: border-box; cursor: pointer; padding: .35rem .7rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
 .vsel button[aria-pressed="true"] { background: var(--red); }
 .vsel button:focus-visible { outline: 2px solid #fff; }
 @media (max-width: 639px) { .vsel { font-size: .6875rem; gap: .15rem; padding: .25rem; } .vsel span { display: none; } .vsel button { padding: .35rem .5rem; } }
+
+/* Timbro a destra e piu' piccolo */
+#amministrazione { min-height: 0; }
+.stamp { left: auto; right: max(var(--gap), calc((100% - 62rem) / 2)); top: 50%; bottom: auto; translate: 0 -50%; rotate: -4deg; width: clamp(12rem, 36vw, 22rem); }
+@media (max-width: 639px) {
+  #amministrazione { min-height: 0; padding-bottom: clamp(2rem, 5vw, 3rem); }
+  .stamp { left: auto; right: .75rem; top: 50%; bottom: auto; translate: 0 -50%; width: min(13.5rem, 60vw); }
+}

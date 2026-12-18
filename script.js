@@ -225,20 +225,13 @@ document.querySelectorAll('[aria-controls]').forEach((btn) => {
   });
 });
 
-/* ---------- prove del timbro (selettore provvisorio) ---------- */
-const STAMPS = [
-  ['Work in progress', 'img/work-in-progress.png', 'Timbro: sezione in lavorazione', 720, 380, false],
-  ['WIP trasparente', 'img/work-in-progress.png', 'Timbro: sezione in lavorazione', 720, 380, true],
-  ['A breve', 'img/disponibile-a-breve.png', 'Timbro: disponibile a breve', 720, 409, false],
-  ['A breve trasparente', 'img/disponibile-a-breve.png', 'Timbro: disponibile a breve', 720, 409, true],
-];
+/* ---------- prove del timbro: tre livelli di trasparenza (selettore provvisorio) ---------- */
+const STAMPS = [['Pieno', 1], ['Trasparenza 75%', 0.75], ['Trasparenza 60%', 0.6]];
 const stampEl = document.getElementById('stamp');
 const vsel = document.querySelector('.vsel');
 if (stampEl && vsel) {
   const setStamp = (k) => {
-    const [, src, alt, w, h, faded] = STAMPS[k];
-    stampEl.src = src; stampEl.alt = alt; stampEl.width = w; stampEl.height = h;
-    stampEl.classList.toggle('faded', faded);
+    stampEl.style.opacity = String(STAMPS[k][1]);
     vsel.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
   };
   STAMPS.forEach(([label], k) => {
