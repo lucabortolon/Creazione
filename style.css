@@ -214,5 +214,13 @@ img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag
   .row > .body { display: contents; }
   .row > .ico, .row > .icos { margin-bottom: .9rem; }
   .drawer[id^="foto-"] { order: -1; }
-  .drawer[id^="foto-"] .drawer-in { padding: 0 0 1.25rem; }
 }
+
+/* Tendina foto: da chiusa non deve occupare spazio, lo spazio intorno compare solo da aperta */
+.drawer[id^="foto-"] .drawer-in { padding: 0; }
+.drawer[id^="foto-"] { transition: grid-template-rows .35s ease, margin .35s ease; }
+.drawer[id^="foto-"].open { margin-top: 1.5rem; }
+@media (max-width: 639px) {
+  .drawer[id^="foto-"].open { margin-top: 0; margin-bottom: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer[id^="foto-"] { transition: none; } }
