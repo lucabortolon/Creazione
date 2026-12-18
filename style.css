@@ -11,7 +11,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 4.5rem; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); }
 .wrap { width: min(100% - 2*var(--gap), 62rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; }
@@ -79,7 +79,7 @@ h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
 address { font-style: normal; font-weight: 600; }
 .band a { text-decoration-color: var(--red); text-underline-offset: 3px; }
 
-footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-block: 1rem; border-top: 1px solid #333; }
+footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-block: 1rem; border-top: 1px solid #333; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
 
 @media (max-width: 720px) {
