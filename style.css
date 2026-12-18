@@ -207,3 +207,12 @@ img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag
 .lb-count { margin: 0; padding: 0 1rem .7rem; font-size: .8125rem; color: #b9b9b5; text-align: center; }
 @media (max-width: 639px) { #lightbox { width: 100vw; height: 100dvh; } .lb-bar { gap: .4rem; padding: .5rem; } }
 @media (prefers-reduced-motion: reduce) { .lb-holder { transition: none; } }
+
+/* Telefono: la tendina delle foto si apre sopra l'icona e il titolo, sotto la V toccata */
+@media (max-width: 639px) {
+  .row { gap: 0; }
+  .row > .body { display: contents; }
+  .row > .ico, .row > .icos { margin-bottom: .9rem; }
+  .drawer[id^="foto-"] { order: -1; }
+  .drawer[id^="foto-"] .drawer-in { padding: 0 0 1.25rem; }
+}
