@@ -1,0 +1,102 @@
+/* Sito dello Studio Tecnico Geometra Fabio Tommasi. Bianco, nero e rosso. */
+:root {
+  --paper: #f4f4f2;
+  --ink: #141414;
+  --grey: #4a4a4a;
+  --mute: #6a6a6a;
+  --line: #d4d4d0;
+  --red: #d11a1a;
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gap: clamp(1.25rem, 4vw, 3rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); }
+.wrap { width: min(100% - 2*var(--gap), 62rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 10; }
+.skip:focus-visible { left: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; transition: none; }
+
+/* Titoli compatti come nel disegno */
+h1, h2 { margin: 0; font-weight: 900; line-height: .92; letter-spacing: -.055em; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
+
+.hero { padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); align-items: center; }
+.kicker { margin: 0 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--grey); }
+h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
+.lead { max-width: 30rem; margin: 1.5rem 0 0; font-weight: 600; font-size: 1.0625rem; }
+.mark { width: clamp(5.5rem, 18vw, 12rem); aspect-ratio: 6/5; color: var(--grey); fill: currentColor; }
+
+/* Riga rossa con tacca a V */
+.rule { position: relative; height: 3px; width: min(100% - 2*var(--gap), 62rem); margin: 0 auto; background: var(--red); }
+.rule::after { content: ""; position: absolute; left: 14%; top: 3px; width: 28px; height: 14px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+.block { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
+.block .row { padding-top: clamp(2rem, 4vw, 3rem); }
+.row { display: grid; grid-template-columns: clamp(4.5rem, 14vw, 9rem) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.ico { width: 100%; aspect-ratio: 1; fill: currentColor; color: var(--ink); }
+.icos { display: grid; gap: 1.25rem; }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
+.body p { margin: 0 0 .7rem; max-width: 40rem; }
+
+/* Titolo che apre la tendina */
+.drawer-btn { all: unset; box-sizing: border-box; cursor: pointer; text-transform: inherit; }
+.drawer-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.chev { display: inline-block; margin-left: .45em; width: .38em; height: .38em; border-right: .1em solid var(--red); border-bottom: .1em solid var(--red); transform: translateY(-.08em) rotate(45deg); transition: transform .25s ease; }
+.drawer-btn[aria-expanded="true"] .chev { transform: translateY(.06em) rotate(-135deg); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap); }
+.label { margin: 0 0 .6rem !important; font-size: .875rem; color: var(--mute); font-weight: 600; }
+.services, .mini { list-style: none; margin: 0; padding: 0; }
+.services li { border-top: 1px solid var(--line); }
+.services li:last-child { border-bottom: 1px solid var(--line); }
+.svc { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: .7rem 0; font-weight: 800; letter-spacing: -.02em; cursor: pointer; }
+.svc::after { content: "*"; color: var(--red); font-size: 1.4em; line-height: 1; transition: transform .25s ease; }
+.svc[aria-expanded="true"]::after { transform: rotate(45deg); }
+.svc:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1rem; }
+.mini li { display: grid; justify-items: start; gap: .35rem; font-size: .8125rem; font-weight: 600; line-height: 1.25; }
+.mini svg { width: 2.6rem; height: 2.6rem; fill: currentColor; }
+
+/* Tendine: si aprono animando le righe della griglia, non l'altezza */
+.drawer, .note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.drawer > *, .note > * { overflow: hidden; min-height: 0; }
+.drawer.open, .note.open { grid-template-rows: 1fr; }
+.note > div { font-size: .9375rem; color: var(--grey); }
+.note p { margin: .3rem 0; }
+.note.open > div { padding-bottom: .8rem; }
+.drawer-in { padding-top: 1.5rem; }
+.photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.ph { aspect-ratio: 4/3; border: 1.5px dashed var(--mute); display: grid; place-items: center; font-size: .8125rem; color: var(--mute); background: #ecece9; overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Fasce scure */
+.band { padding-block: clamp(2rem, 5vw, 3rem); color: #fff; }
+.band .ico { color: #fff; --paper: var(--grey); }
+.band-grey { background: var(--grey); }
+.band-grey .ico { --paper: var(--grey); }
+.band-black { background: var(--ink); }
+.band-black .ico { --paper: var(--ink); }
+.band .label { color: #b9b9b5; }
+.band .note > div { color: #e6e6e2; }
+.svc-light { width: auto; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.4); padding: .3rem 0; margin-bottom: .6rem; }
+address { font-style: normal; font-weight: 600; }
+.band a { text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-block: 1rem; border-top: 1px solid #333; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .mark { order: -1; width: 6rem; }
+  .row { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .band h2 { font-size: clamp(1.1rem, 5.8vw, 2rem); }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drawer, .note, .chev, .svc::after { transition: none; }
+}
