@@ -182,3 +182,28 @@ button.ph:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .band-red .thumb[aria-current="true"] { outline-color: #fff; }
 
 @media (max-width: 639px) { .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ===== Ingrandimento con zoom ===== */
+.stage button.big { position: relative; cursor: zoom-in; }
+.stage button.big::after { content: "Ingrandisci"; position: absolute; right: .6rem; bottom: .6rem; padding: .25rem .65rem; background: rgba(20,20,20,.78); color: #fff; font-size: .75rem; font-weight: 700; }
+#lightbox { border: 0; padding: 0; background: #111; color: #fff; width: min(96vw, 72rem); height: min(94vh, 54rem); max-width: none; max-height: none; overflow: hidden; }
+#lightbox[open] { display: flex; flex-direction: column; }
+#lightbox::backdrop { background: rgba(0,0,0,.85); }
+.lb-view { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.lb-view.zoomed { cursor: grab; }
+.lb-view:active.zoomed { cursor: grabbing; }
+.lb-view:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.lb-holder { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: center; will-change: transform; }
+.lb-photo { max-width: 94%; max-height: 94%; }
+div.lb-photo { width: min(94%, 56rem); aspect-ratio: 4/3; display: grid; place-items: center; background: #222; border: 1.5px dashed #666; color: #ccc; font-size: 1.1rem; }
+img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag: none; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 1rem; background: #111; }
+.lb-tools { display: flex; align-items: center; gap: .4rem; }
+.lb-bar button, .lb-close { all: unset; box-sizing: border-box; cursor: pointer; min-width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: #fff; color: #111; font-size: 1.6rem; line-height: 1; }
+.lb-bar button:disabled { opacity: .35; cursor: default; }
+.lb-bar .lb-zoom { min-width: 4.5rem; font-size: .9rem; font-weight: 800; }
+.lb-close { position: absolute; top: .5rem; right: .5rem; z-index: 3; width: 2.5rem; min-width: 0; height: 2.5rem; background: rgba(20,20,20,.75); color: #fff; font-size: 2rem; }
+.lb-bar button:focus-visible, .lb-close:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.lb-count { margin: 0; padding: 0 1rem .7rem; font-size: .8125rem; color: #b9b9b5; text-align: center; }
+@media (max-width: 639px) { #lightbox { width: 100vw; height: 100dvh; } .lb-bar { gap: .4rem; padding: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .lb-holder { transition: none; } }

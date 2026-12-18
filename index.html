@@ -178,6 +178,21 @@
   </div>
 </footer>
 
+<dialog id="lightbox" aria-label="Foto ingrandita">
+  <button type="button" class="lb-close" aria-label="Chiudi">×</button>
+  <div class="lb-view" tabindex="0" aria-label="Foto ingrandita: trascina per spostarti, rotella o pulsanti per lo zoom"><div class="lb-holder"></div></div>
+  <div class="lb-bar">
+    <button type="button" class="lb-prev" aria-label="Foto precedente">‹</button>
+    <div class="lb-tools" role="group" aria-label="Zoom">
+      <button type="button" class="lb-out" aria-label="Riduci lo zoom">−</button>
+      <button type="button" class="lb-zoom" aria-label="Riporta lo zoom al 100%">100%</button>
+      <button type="button" class="lb-in" aria-label="Aumenta lo zoom">+</button>
+    </div>
+    <button type="button" class="lb-next" aria-label="Foto successiva">›</button>
+  </div>
+  <p class="lb-count" aria-live="polite"></p>
+</dialog>
+
 <script src="script.js"></script>
 </body>
 </html>
