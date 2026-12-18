@@ -331,3 +331,5 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
   #amministrazione { min-height: 0; padding-bottom: clamp(2rem, 5vw, 3rem); }
   .stamp { left: auto; right: .75rem; top: 50%; bottom: auto; translate: 0 -50%; width: min(13.5rem, 60vw); }
 }
+
+@media (max-width: 639px) { .vsel button { padding: .35rem .4rem; } }

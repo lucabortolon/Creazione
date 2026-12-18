@@ -225,8 +225,8 @@ document.querySelectorAll('[aria-controls]').forEach((btn) => {
   });
 });
 
-/* ---------- prove del timbro: tre livelli di trasparenza (selettore provvisorio) ---------- */
-const STAMPS = [['Pieno', 1], ['Trasparenza 75%', 0.75], ['Trasparenza 60%', 0.6]];
+/* ---------- prove del timbro: quattro livelli di trasparenza (selettore provvisorio) ---------- */
+const STAMPS = [['Pieno', 1], ['90%', 0.9], ['75%', 0.75], ['60%', 0.6]];
 const stampEl = document.getElementById('stamp');
 const vsel = document.querySelector('.vsel');
 if (stampEl && vsel) {
