@@ -129,3 +129,7 @@ footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-bl
 .tile:hover { background: var(--red); border-color: var(--red); }
 .band-black :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+
+.addr { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.addr:hover { text-decoration-thickness: 2px; }
+.foot a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
