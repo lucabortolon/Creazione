@@ -224,3 +224,29 @@ document.querySelectorAll('[aria-controls]').forEach((btn) => {
     });
   });
 });
+
+/* ---------- prove del timbro (selettore provvisorio) ---------- */
+const STAMPS = [
+  ['Work in progress', 'img/work-in-progress.png', 'Timbro: sezione in lavorazione', 720, 380, false],
+  ['WIP trasparente', 'img/work-in-progress.png', 'Timbro: sezione in lavorazione', 720, 380, true],
+  ['A breve', 'img/disponibile-a-breve.png', 'Timbro: disponibile a breve', 720, 409, false],
+  ['A breve trasparente', 'img/disponibile-a-breve.png', 'Timbro: disponibile a breve', 720, 409, true],
+];
+const stampEl = document.getElementById('stamp');
+const vsel = document.querySelector('.vsel');
+if (stampEl && vsel) {
+  const setStamp = (k) => {
+    const [, src, alt, w, h, faded] = STAMPS[k];
+    stampEl.src = src; stampEl.alt = alt; stampEl.width = w; stampEl.height = h;
+    stampEl.classList.toggle('faded', faded);
+    vsel.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+  };
+  STAMPS.forEach(([label], k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = (k + 1) + ' ' + label;
+    b.addEventListener('click', () => setStamp(k));
+    vsel.append(b);
+  });
+  setStamp(0);
+}
