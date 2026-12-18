@@ -86,17 +86,6 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
 .foot-social svg { width: 1.25rem; height: 1.25rem; }
 .foot-social a:focus-visible { outline-color: #fff; }
 
-@media (max-width: 720px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .mark { order: -1; width: 6rem; }
-  .row { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
-  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .band h2 { font-size: clamp(1.1rem, 5.8vw, 2rem); }
-  .foot { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 0; }
-  .foot > :last-child { justify-self: center; text-align: center; }
-  footer { padding-block: .4rem; }
-  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drawer, .note, .svc::after { transition: none; }
@@ -145,4 +134,32 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
   .tile:hover { background: var(--red); border-color: var(--red); }
   .foot-social a:hover { color: var(--red); }
   .addr:hover { text-decoration-thickness: 2px; }
+}
+
+/* ===== Tre layout: telefono, tablet, computer (un solo link) ===== */
+.foot-call { display: none; }
+
+/* Tablet: 640-1023 px. Icona a sinistra, foto su 3 colonne, bordi piu' stretti */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .wrap, .rule { width: min(100% - 4rem, 62rem); }
+  .row { grid-template-columns: 6rem minmax(0, 1fr); gap: 1.75rem; }
+  .mark { width: 9rem; }
+  .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot { gap: .5rem 1rem; font-size: .75rem; }
+}
+
+/* Telefono: sotto i 640 px. Una colonna, icone sopra i titoli, barra in basso con Chiama e social */
+@media (max-width: 639px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .mark { order: -1; width: 5.5rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .row > .ico, .icos .ico { width: 4.5rem; height: 4.5rem; aspect-ratio: auto; }
+  .icos { display: flex; gap: 1rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .band h2 { font-size: clamp(1.4rem, 7vw, 2rem); }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer { padding-block: .45rem; }
+  .foot { display: flex; justify-content: center; align-items: center; gap: .9rem; }
+  .foot > :first-child, .foot > :last-child { display: none; }
+  .foot-call { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.4rem; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
 }
