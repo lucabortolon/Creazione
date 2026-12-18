@@ -22,7 +22,8 @@ a { color: inherit; }
 /* Titoli compatti come nel disegno */
 h1, h2 { margin: 0; font-weight: 900; line-height: .92; letter-spacing: -.055em; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
 
-.hero { padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: clamp(10px, 1.6vw, 18px) solid var(--red); }
+.hero { --band: clamp(10px, 1.6vw, 18px); position: relative; padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: var(--band) solid var(--red); }
+.hero::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * var(--band) - 16px); width: 44px; height: 16px; margin-left: -22px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); align-items: center; }
 .kicker { margin: 0 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--grey); }
 h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
@@ -31,7 +32,7 @@ h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
 
 /* Riga rossa con tacca a V */
 .rule { position: relative; height: 3px; width: min(100% - 2*var(--gap), 62rem); margin: 0 auto; background: var(--red); }
-.rule::after { content: ""; position: absolute; left: 14%; top: 3px; width: 28px; height: 14px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.rule::after { content: ""; position: absolute; left: 50%; top: 3px; width: 32px; height: 14px; margin-left: -16px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
 .block { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
 .block .row { padding-top: clamp(2rem, 4vw, 3rem); }
@@ -74,7 +75,7 @@ h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
 
 /* Fasce scure */
 .band { padding-block: clamp(2rem, 5vw, 3rem); color: #fff; }
-.band-grey { background: var(--grey); }
+.band-red { background: var(--red); }
 .band-black { background: var(--ink); }
 .band .label { color: #b9b9b5; }
 .band .note > div { color: #e6e6e2; }
@@ -103,3 +104,11 @@ footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-bl
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .band .ph { background: rgba(255,255,255,.08); border-color: #b9b9b5; color: #d4d4d0; }
 .nw { white-space: nowrap; }
+
+/* Fascia rossa: gli accenti rossi diventano bianchi per restare visibili */
+.band-red .svc::after, .band-red .chev { color: #fff; border-color: #fff; }
+.band-red .svc::after { color: #fff; }
+.band-red :focus-visible { outline-color: #fff; }
+.band-red .note > div { color: #fff; }
+.band-red .ph { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.7); color: #fff; }
+.band-red .svc-light { border-bottom-color: rgba(255,255,255,.7); }
