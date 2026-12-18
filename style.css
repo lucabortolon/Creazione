@@ -317,7 +317,7 @@ h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
 }
 
 /* ===== Prove timbro ===== */
-.stamp.faded { opacity: .55; }
+.stamp.faded { opacity: .75; }
 .vsel { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: .3rem; padding: .3rem .4rem; background: rgba(20,20,20,.92); color: #fff; font-size: .75rem; border-radius: 999px; max-width: calc(100vw - 16px); overflow-x: auto; }
 .vsel span { padding: 0 .4rem; color: #b9b9b5; white-space: nowrap; }
 .vsel button { all: unset; box-sizing: border-box; cursor: pointer; padding: .35rem .7rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
