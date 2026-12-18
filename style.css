@@ -114,10 +114,9 @@ footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-bl
 .notch[aria-expanded="true"] .v { transform: rotate(180deg); }
 .notch:focus-visible { outline: 3px solid var(--red); outline-offset: -2px; }
 .notch:hover .v { background: var(--ink); }
-.notch-hero { top: auto; bottom: calc(-1 * var(--band) - 42px); padding-top: 0; }
-.notch-hero .v { width: 46px; height: 19px; }
 .band-red .notch { padding-top: 0; }
 .band-red .notch .v { background: var(--paper); }
 .band-red .notch:hover .v { background: #fff; }
 .band-red .notch:focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .notch .v { transition: none; } }
+#identita .rule { margin-top: 1.1rem; }
