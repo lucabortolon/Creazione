@@ -23,7 +23,6 @@ a { color: inherit; }
 h1, h2 { margin: 0; font-weight: 900; line-height: .92; letter-spacing: -.055em; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; }
 
 .hero { --band: clamp(10px, 1.6vw, 18px); position: relative; padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); border-bottom: var(--band) solid var(--red); }
-.hero::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * var(--band) - 16px); width: 44px; height: 16px; margin-left: -22px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap); align-items: center; }
 .kicker { margin: 0 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--grey); }
 h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
@@ -32,7 +31,6 @@ h1 { font-size: clamp(3.25rem, 12vw, 8rem); }
 
 /* Riga rossa con tacca a V */
 .rule { position: relative; height: 3px; width: min(100% - 2*var(--gap), 62rem); margin: 0 auto; background: var(--red); }
-.rule::after { content: ""; position: absolute; left: 50%; top: 3px; width: 32px; height: 14px; margin-left: -16px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
 .block { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
 .block .row { padding-top: clamp(2rem, 4vw, 3rem); }
@@ -44,10 +42,8 @@ h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
 
 /* Titolo che apre la tendina */
 .drawer-btn { all: unset; box-sizing: border-box; cursor: pointer; text-transform: inherit; }
+.drawer-btn:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .drawer-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
-.chev { display: inline-block; margin-left: .45em; width: .38em; height: .38em; border-right: .1em solid var(--red); border-bottom: .1em solid var(--red); transform: translateY(-.08em) rotate(45deg); transition: transform .25s ease; }
-.drawer-btn[aria-expanded="true"] .chev { transform: translateY(.06em) rotate(-135deg); }
-
 .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap); }
 .label { margin: 0 0 .6rem !important; font-size: .875rem; color: var(--mute); font-weight: 600; }
 .services, .mini { list-style: none; margin: 0; padding: 0; }
@@ -74,7 +70,7 @@ h2 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 1.1rem; }
 .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Fasce scure */
-.band { padding-block: clamp(2rem, 5vw, 3rem); color: #fff; }
+.band { position: relative; padding-block: clamp(2rem, 5vw, 3rem); color: #fff; }
 .band-red { background: var(--red); }
 .band-black { background: var(--ink); }
 .band .label { color: #b9b9b5; }
@@ -96,7 +92,7 @@ footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-bl
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .drawer, .note, .chev, .svc::after { transition: none; }
+  .drawer, .note, .svc::after { transition: none; }
 }
 
 .social { margin: 0 0 1rem; font-weight: 800; }
@@ -106,9 +102,22 @@ footer { background: var(--ink); color: #b9b9b5; font-size: .8125rem; padding-bl
 .nw { white-space: nowrap; }
 
 /* Fascia rossa: gli accenti rossi diventano bianchi per restare visibili */
-.band-red .svc::after, .band-red .chev { color: #fff; border-color: #fff; }
 .band-red .svc::after { color: #fff; }
 .band-red :focus-visible { outline-color: #fff; }
 .band-red .note > div { color: #fff; }
 .band-red .ph { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.7); color: #fff; }
 .band-red .svc-light { border-bottom-color: rgba(255,255,255,.7); }
+
+/* Tacca a V sulla riga rossa: è la tendina che apre le foto */
+.notch { all: unset; box-sizing: border-box; position: absolute; left: 50%; top: 0; width: 72px; height: 42px; margin-left: -36px; cursor: pointer; z-index: 2; display: flex; justify-content: center; align-items: flex-start; padding-top: 3px; }
+.notch .v { width: 38px; height: 17px; background: var(--red); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .25s ease; }
+.notch[aria-expanded="true"] .v { transform: rotate(180deg); }
+.notch:focus-visible { outline: 3px solid var(--red); outline-offset: -2px; }
+.notch:hover .v { background: var(--ink); }
+.notch-hero { top: auto; bottom: calc(-1 * var(--band) - 42px); padding-top: 0; }
+.notch-hero .v { width: 46px; height: 19px; }
+.band-red .notch { padding-top: 0; }
+.band-red .notch .v { background: var(--paper); }
+.band-red .notch:hover .v { background: #fff; }
+.band-red .notch:focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .notch .v { transition: none; } }
