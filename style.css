@@ -94,7 +94,6 @@ footer { position: sticky; bottom: 0; z-index: 20; background: var(--ink); color
 .social a { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .band .ph { background: rgba(255,255,255,.08); border-color: #b9b9b5; color: #d4d4d0; }
-.nw { white-space: nowrap; }
 
 /* Fascia rossa: gli accenti rossi diventano bianchi per restare visibili */
 .band-red .svc::after { background: #fff; }
@@ -205,7 +204,7 @@ img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag
 .lb-close { position: absolute; top: .5rem; right: .5rem; z-index: 3; width: 2.5rem; min-width: 0; height: 2.5rem; background: rgba(20,20,20,.75); color: #fff; font-size: 2rem; }
 .lb-bar button:focus-visible, .lb-close:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 .lb-count { margin: 0; padding: 0 1rem .7rem; font-size: .8125rem; color: #b9b9b5; text-align: center; }
-@media (max-width: 639px) { #lightbox { width: 100vw; height: 100dvh; } .lb-bar { gap: .4rem; padding: .5rem; } }
+@media (max-width: 639px) { #lightbox { width: 100%; max-width: 100%; height: 100%; max-height: 100%; } .lb-bar { gap: .4rem; padding: .5rem; } }
 @media (prefers-reduced-motion: reduce) { .lb-holder { transition: none; } }
 
 /* Telefono: la tendina delle foto si apre sopra l'icona e il titolo, sotto la V toccata */
@@ -246,3 +245,30 @@ img.lb-photo { width: auto; height: auto; object-fit: contain; -webkit-user-drag
   .foot-map svg { width: 1.35rem; height: 1.35rem; }
   .foot-map:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 }
+
+/* ===== Controlli di qualita': dettagli ===== */
+h1, h2 { text-wrap: balance; }
+h2 { line-height: 1; }
+.lb-count { font-variant-numeric: tabular-nums; }
+.foot a, .foot span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Punti da toccare di almeno 44 px su telefono */
+@media (max-width: 639px) {
+  .notch { height: 44px; }
+  .drawer-btn { padding-block: .45rem; }
+  .svc-light { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .band a[href^="tel:"], .band a[href^="mailto:"] { display: inline-block; padding-block: .65rem; }
+  .foot-call { min-height: 2.75rem; }
+  .foot-map, .foot-social a { width: 2.75rem; height: 2.75rem; }
+}
+
+/* Telefono in orizzontale (schermo basso): barra in basso compatta */
+@media (max-height: 500px) {
+  footer { padding-block: .25rem; }
+  .foot-call { min-height: 2.25rem; }
+  .foot-map, .foot-social a { width: 2.25rem; height: 2.25rem; }
+  .foot { font-size: .6875rem; }
+}
+
+/* Con testo molto ingrandito le parole lunghe vanno a capo invece di uscire dallo schermo */
+h1, h2, .drawer-btn, .band a { overflow-wrap: anywhere; }
